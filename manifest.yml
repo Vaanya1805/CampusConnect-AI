@@ -1,0 +1,26 @@
+modules:
+  jira:adminPage:
+    - key: campusconnect-ai-hello-world-admin-page
+      resource: main
+      resolver:
+        function: resolver
+      title: CampusConnect AI
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c94c5f54-d032-4d96-bca4-5b8e9e971c40
+permissions:
+  scopes:
+    - read:page:confluence
+  external:
+    fetch:
+      backend:
+        - address: https://generativelanguage.googleapis.com
